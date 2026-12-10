@@ -6,7 +6,7 @@ import { Logo } from "./Logo";
 import { LanguageFlags, LanguageSwitcher } from "./LanguageSwitcher";
 import { useI18n } from "@/i18n/LanguageProvider";
 
-export const sectionIds = ["about", "collection", "works", "motion", "studio", "experience", "toolkit"] as const;
+export const sectionIds = ["projects", "about", "skills", "studio", "collection", "works", "motion"] as const;
 const kanjiNumerals = ["一", "二", "三", "四", "五", "六", "七"];
 
 export function Header() {
@@ -19,13 +19,13 @@ export function Header() {
   const [indicator, setIndicator] = useState({ left: 0, width: 0, visible: false });
 
   const labels: Record<(typeof sectionIds)[number], string> = {
+    projects: t.nav.projects,
     about: t.nav.about,
+    skills: t.nav.skills,
+    studio: t.nav.studio,
     collection: t.nav.collection,
     works: t.nav.works,
     motion: t.nav.motion,
-    studio: t.nav.studio,
-    experience: t.nav.experience,
-    toolkit: t.nav.toolkit,
   };
 
   // Scroll state + progress thread
@@ -122,7 +122,7 @@ export function Header() {
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <LanguageSwitcher />
             <a
-              href="#works"
+              href="#projects"
               className="group hidden h-12 items-center gap-2 rounded-full bg-sumi pl-5 pr-2 text-[0.95rem] font-semibold text-paper shadow-lift transition hover:bg-shu md:flex"
             >
               {t.nav.cta}

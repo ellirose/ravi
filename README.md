@@ -17,13 +17,15 @@ npm run lint
 src/
   app/                 layout (fonts, metadata), page, globals.css (design tokens, textures, card shapes)
   i18n/                dictionaries.ts (EN / PT-BR / ES copy), LanguageProvider (localStorage-backed)
-  data/                works.generated.ts (image sizes), works.ts (titles, Japan collection, hero reel)
+  data/                projects.ts (project showcase), skills.ts, reels.ts, works.generated.ts, works.ts
   components/
-    sections/          Hero, Impact, About, JapanCollection, Works, Motion, Experience, Projects, Toolkit
-    canvas/            SakuraCanvas, EnsoCanvas, InkTrail, ToolSphere (Canvas 2D effects)
+    sections/          Hero, Projects, About, Skills, Studio, JapanCollection, Works, Motion
+    projects/          Spotlight, ProjectCard, ProjectViewer
+    canvas/            SakuraCanvas, EnsoCanvas, ToolSphere (Canvas 2D effects)
     Header, Footer, LanguageSwitcher, Flags, Logo, Lightbox, WorkCard, LoopVideo, motion (Reveal/Tilt/CountUp)
 public/
-  works/               portfolio images (copied from ../docs/projects)
+  projects/            project showcase images (WebP)
+  works/               design works (copied from ../docs/projects)
   profile/             portrait photos
   media/               stock textures, images and video; see media/credits.json
 ```
@@ -31,6 +33,7 @@ public/
 ## Editing content
 
 - **Text** for all three languages is in `src/i18n/dictionaries.ts`. Every language has the same keys.
+- **Adding a project:** save a 16:9 image as `public/projects/<id>.webp` and add an entry to `src/data/projects.ts`.
 - **Adding a work:** place the image under `public/works/<category>/`, then add an entry to `src/data/works.generated.ts` with its pixel `w`/`h`. Override its title in `titleOverrides` in `works.ts` if needed.
 - **Colours and textures** are tokens in the `@theme` block of `globals.css`.
 

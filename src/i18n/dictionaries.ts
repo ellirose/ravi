@@ -1,4 +1,5 @@
 import type { ReelCategory } from "@/data/reels";
+import type { Platform, ProjectFilter, Sector } from "@/data/projects";
 
 export const locales = ["en", "pt", "es"] as const;
 export type Locale = (typeof locales)[number];
@@ -9,17 +10,30 @@ export const localeMeta: Record<Locale, { label: string; short: string; htmlLang
   es: { label: "Español", short: "ES", htmlLang: "es" },
 };
 
-type Role = { role: string; company: string; place: string; period: string; bullets: string[] };
-
 export type Dict = {
-  nav: { home: string; about: string; collection: string; works: string; motion: string; studio: string; experience: string; toolkit: string; menu: string; close: string; language: string; cta: string };
+  nav: { home: string; projects: string; about: string; skills: string; collection: string; works: string; motion: string; studio: string; menu: string; close: string; language: string; cta: string };
   hero: {
     kicker: string; titleA: string; titleHighlight: string; titleB: string; lead: string;
     ctaWorks: string; ctaAbout: string; disciplines: [string, string, string];
-    years: string; edits: string; pages: string; scroll: string; rec: string;
+    years: string; projects: string; tech: string; scroll: string; rec: string;
   };
-  impact: { eyebrow: string; title: string; items: { value: number; prefix?: string; suffix: string; label: string; detail: string }[] };
+  showcase: {
+    eyebrow: string; title: string; body: string;
+    stats: { projects: string; web: string; mobile: string; ai: string };
+    spotlight: string; allTitle: string;
+    filters: Record<ProjectFilter, string>;
+    sectors: Record<Sector, string>;
+    platforms: Record<Platform, string>;
+    aiBadge: string; concept: string; stack: string; view: string; zoom: string; unzoom: string;
+    close: string; prev: string; next: string; more: string; less: string; play: string; pause: string;
+  };
   about: { eyebrow: string; title: string; body: string; quote: string; location: string; expertiseTitle: string; expertise: { title: string; items: string }[] };
+  skills: {
+    eyebrow: string; title: string; body: string; sphereHint: string;
+    count: string; disciplines: string;
+    groups: Record<"web" | "frontend" | "backend" | "data" | "ai" | "bots" | "tools" | "mobile", string>;
+    sets: { ios: string; android: string; cross: string };
+  };
   collection: { eyebrow: string; title: string; body: string; drag: string; prev: string; next: string };
   works: {
     eyebrow: string; title: string; body: string; more: string; less: string; open: string; count: string;
@@ -35,68 +49,105 @@ export type Dict = {
     vertical: string; wide: string; watch: string; close: string; seconds: string;
     processTitle: string; process: { title: string; body: string }[];
   };
-  experience: { eyebrow: string; title: string; roles: Role[] };
-  projects: { eyebrow: string; title: string; items: { year: string; title: string; body: string; metric: string; metricLabel: string }[] };
-  toolkit: {
-    eyebrow: string; title: string; body: string; sphereHint: string;
-    groups: { name: string; tools: string[] }[];
-    educationTitle: string; degree: string; school: string; date: string;
-    certTitle: string; certs: { name: string; issuer: string; year: string }[];
-    languagesTitle: string; languages: { code: "jp" | "us" | "br" | "es"; name: string; level?: string }[];
-  };
   footer: { tagline: string; rights: string; backTop: string; crafted: string; explore: string };
   lightbox: { close: string; prev: string; next: string };
   intro: { skip: string };
 };
 
-const toolsEn = [
-  { name: "Design", tools: ["Figma", "Illustrator", "Photoshop", "InDesign"] },
-  { name: "Video", tools: ["Premiere Pro", "After Effects", "DaVinci Resolve", "Audition"] },
-  { name: "Web", tools: ["React", "Next.js", "TypeScript", "Tailwind CSS", "HTML5 / CSS3", "WordPress", "Git"] },
-  { name: "Marketing", tools: ["GA4", "Tag Manager", "Looker Studio", "Google Ads", "Meta Ads", "HubSpot", "Search Console"] },
-  { name: "Operations", tools: ["Notion", "Jira", "Excel", "PowerPoint", "Google Workspace"] },
-];
-
 const en: Dict = {
-  nav: { home: "Home", about: "About", collection: "Japan", works: "Works", motion: "Motion", studio: "AI Studio", experience: "Journey", toolkit: "Toolkit", menu: "Menu", close: "Close", language: "Language", cta: "View works" },
-  hero: {
-    kicker: "Creative Developer · Tokyo",
-    titleA: "Design, motion",
-    titleHighlight: "& code",
-    titleB: "crafted with Japanese care.",
-    lead: "Ten years shaping brands, films and fast websites — where art direction meets analytics, and every frame earns its place.",
-    ctaWorks: "Explore works",
-    ctaAbout: "My story",
-    disciplines: ["Brand & Graphic", "Video & Motion", "Creative Dev"],
-    years: "Years crafting",
-    edits: "Video edits",
-    pages: "Pages launched",
-    scroll: "Scroll",
-    rec: "REC",
+  nav: {
+    home: "Home",
+    projects: "Projects",
+    about: "About",
+    skills: "Skills",
+    collection: "Japan",
+    works: "Design",
+    motion: "Motion",
+    studio: "AI Studio",
+    menu: "Menu",
+    close: "Close",
+    language: "Language",
+    cta: "View projects",
   },
-  impact: {
-    eyebrow: "Selected impact",
-    title: "Craft you can measure.",
-    items: [
-      { value: 35, suffix: "%", label: "Faster", detail: "Landing-page production through reusable components" },
-      { value: 27, suffix: "%", label: "Higher", detail: "Video completion rates across creative tests" },
-      { value: 18, suffix: "%", label: "Uplift", detail: "Lead-to-consultation conversion for retained clients" },
-      { value: 30, suffix: "%", label: "Quicker", detail: "Median revision turnaround with standardised briefs" },
-    ],
+  hero: {
+    kicker: "Full-Stack Web & Mobile Developer · Tokyo",
+    titleA: "Web, mobile",
+    titleHighlight: "& AI products",
+    titleB: "engineered with Japanese care.",
+    lead: "I design, build and ship web platforms, native and cross-platform apps and AI-powered products — from the first wireframe to a fast, secure launch.",
+    ctaWorks: "Explore projects",
+    ctaAbout: "About me",
+    disciplines: ["Web Platforms", "Mobile Apps", "AI & Automation"],
+    years: "Years building",
+    projects: "Featured projects",
+    tech: "Technologies",
+    scroll: "Scroll",
+    rec: "LIVE",
+  },
+  showcase: {
+    eyebrow: "Selected projects · 制作実績",
+    title: "Products I’ve designed, built and shipped.",
+    body: "Web platforms, mobile apps and AI products for commerce, health, travel, media and SaaS — each one built for real users and real growth.",
+    stats: { projects: "projects", web: "web platforms", mobile: "mobile apps", ai: "AI-powered" },
+    spotlight: "Spotlight",
+    allTitle: "All projects",
+    filters: { all: "All", web: "Web", mobile: "Mobile", ai: "AI-powered", commerce: "E-commerce", health: "Health & beauty", travel: "Travel" },
+    sectors: {
+      commerce: "E-commerce",
+      health: "Health & beauty",
+      travel: "Travel & hospitality",
+      saas: "SaaS",
+      media: "Media",
+      education: "Education",
+      sports: "Sports",
+      property: "Real estate",
+      social: "Social",
+      food: "Food delivery",
+      creative: "Creative AI",
+      automation: "Automation",
+    },
+    platforms: { web: "Web", mobile: "Mobile app", bot: "Chatbot" },
+    aiBadge: "AI",
+    concept: "Redesign concept",
+    stack: "Tech stack",
+    view: "View project",
+    zoom: "Zoom in",
+    unzoom: "Fit to screen",
+    close: "Close",
+    prev: "Previous project",
+    next: "Next project",
+    more: "Show more projects",
+    less: "Show fewer",
+    play: "Play spotlight",
+    pause: "Pause spotlight",
   },
   about: {
     eyebrow: "About · 私について",
-    title: "One studio mind, many disciplines.",
-    body: "I’m Ravi, a Tokyo-based creative developer and multidisciplinary marketer. I combine hands-on production — identity, editing, motion and responsive web — with analytics, stakeholder management and process design, so brands feel cohesive and campaigns actually perform.",
-    quote: "Simplicity is the shape of respect for the viewer.",
+    title: "One developer, the whole product.",
+    body: "I’m Ravi, a Tokyo-based full-stack web and mobile developer. I take products from idea to launch — UX/UI, front-end, APIs, databases, cloud and AI integration — for start-ups and brands in commerce, health, travel, media and SaaS. I care about clean architecture, fast and secure experiences, and interfaces people genuinely enjoy using.",
+    quote: "Simplicity is the shape of respect for the user.",
     location: "Tokyo, Japan",
-    expertiseTitle: "Core expertise",
-    expertise: [
-      { title: "Brand & Graphic", items: "Visual identity · Art direction · Print & digital · Typography · UI/UX · Presentation systems" },
-      { title: "Video & Motion", items: "Storyboarding · Commercial editing · Motion graphics · Colour & sound finishing · Vertical video" },
-      { title: "Creative Development", items: "React · Next.js · TypeScript · Accessible interfaces · CMS integration · Performance" },
-      { title: "Marketing & Growth", items: "SEO · CRO · Paid-media creative · GA4 reporting · CRM operations · Proposals" },
-    ],
+    expertiseTitle: "What I build",
+    expertise: [{ title: "Web Platforms", items: "React · Next.js · Vue · Nuxt · Responsive UI · Performance · Web security" }, { title: "Mobile Apps", items: "Swift & SwiftUI · Kotlin · React Native · Flutter · Expo · Store releases" }, { title: "AI & Automation", items: "OpenAI · LangChain · RAG · Vector databases · Multi-agent systems · n8n · Chatbots" }, { title: "Back-end & Cloud", items: "Node.js · NestJS · Laravel · Django · FastAPI · PostgreSQL · AWS · Docker · CI/CD" }],
+  },
+  skills: {
+    eyebrow: "Skills · 技術",
+    title: "A full-stack toolkit, from pixel to production.",
+    body: "The languages, frameworks and platforms I use every day to design, build, automate and scale products on the web and on mobile.",
+    sphereHint: "Drag the sphere",
+    count: "skills",
+    disciplines: "disciplines",
+    groups: {
+      web: "Core Web Development",
+      frontend: "Front-End Frameworks & UI",
+      backend: "Back-End & Server Technologies",
+      data: "Databases & Cloud",
+      ai: "AI & Automation",
+      bots: "Chatbots & Integrations",
+      tools: "Tools & Methodologies",
+      mobile: "Core Mobile Development",
+    },
+    sets: { ios: "iOS", android: "Android", cross: "Cross-platform" },
   },
   collection: {
     eyebrow: "Japan collection · 日本",
@@ -107,9 +158,9 @@ const en: Dict = {
     next: "Next",
   },
   works: {
-    eyebrow: "Portfolio · 作品",
-    title: "Selected works",
-    body: "Interfaces, identities, typography and apparel — each piece shaped to its purpose.",
+    eyebrow: "Design archive · 作品",
+    title: "Visual design & UI concepts",
+    body: "UI posters, identities, typography and apparel — the design craft behind every product.",
     more: "Show more works",
     less: "Show fewer",
     open: "Open",
@@ -153,115 +204,111 @@ const en: Dict = {
       { title: "Deliver everywhere", body: "Masters in 4K plus vertical cuts sized for every social placement." },
     ],
   },
-  experience: {
-    eyebrow: "Journey · 経歴",
-    title: "A decade, scroll by scroll.",
-    roles: [
-      {
-        role: "Independent Creative Developer & Marketing Consultant", company: "Independent Practice", place: "Tokyo / Remote", period: "2023 — Present",
-        bullets: [
-          "Leads branding, web, video and campaign work for 12 B2B and consumer clients.",
-          "Launched 20+ responsive landing pages and microsites with React and Next.js — 35% faster production.",
-          "Produced 100+ promotional edits and motion explainers; video completion up 27%.",
-          "Built GA4, Looker Studio and HubSpot reporting — 18% better lead-to-consultation conversion.",
-        ],
-      },
-      {
-        role: "Digital Experience & Growth Marketing Designer", company: "Asterwave Digital K.K.", place: "Tokyo", period: "2019 — 2022",
-        bullets: [
-          "Owned visual production for SaaS launches and demand-generation campaigns.",
-          "Edited product demos, customer stories and bilingual JP/EN motion templates.",
-          "Lifted campaign click-through by 21% through email journeys, SEO and A/B testing.",
-          "Built a Figma component library that cut design-to-dev rework by 25%.",
-        ],
-      },
-      {
-        role: "Graphic Designer & Video Editor", company: "Kogane Creative Studio", place: "Osaka", period: "2016 — 2019",
-        bullets: [
-          "Designed logos, editorial layouts, packaging and social templates for retail and hospitality.",
-          "Edited promotional films and short-form commercials, from storyboard to sound.",
-          "Coordinated revisions, licensing and delivery for 15+ recurring client accounts.",
-        ],
-      },
-    ],
+  footer: {
+    tagline: "Web, mobile & AI products — crafted in Tokyo.",
+    rights: "All rights reserved.",
+    backTop: "Back to top",
+    crafted: "Made with Next.js, Canvas & a little washi.",
+    explore: "Explore",
   },
-  projects: {
-    eyebrow: "Case studies · 事例",
-    title: "Projects with a pulse.",
-    items: [
-      { year: "2025", title: "Integrated SaaS Product Launch", body: "Unified identity, a 90-second demo, 12 paid-social variants and a tracked Next.js launch site.", metric: "−32%", metricLabel: "asset production time" },
-      { year: "2024", title: "Sales Enablement & Reporting", body: "Modular pitch decks, proposal templates, case-study layouts and CRM-linked dashboards.", metric: "−40%", metricLabel: "proposal preparation time" },
-      { year: "2021", title: "Video-Led Demand Generation", body: "A six-part educational series with subtitles, landing-page creative and thumbnail tests.", metric: "+21%", metricLabel: "campaign click-through" },
-    ],
-  },
-  toolkit: {
-    eyebrow: "Toolkit · 道具",
-    title: "The tools behind the craft.",
-    body: "A studio’s worth of software, used fluently across design, video, code and growth.",
-    sphereHint: "Drag the sphere",
-    groups: toolsEn,
-    educationTitle: "Education",
-    degree: "Bachelor of Fine Arts, Graphic Design",
-    school: "Tama Art University, Tokyo",
-    date: "2016",
-    certTitle: "Certifications",
-    certs: [
-      { name: "Google Analytics Certification", issuer: "Google Skillshop", year: "2023" },
-      { name: "Adobe Certified Professional — Visual Design (Photoshop)", issuer: "Adobe", year: "2022" },
-    ],
-    languagesTitle: "Languages",
-    languages: [
-      { code: "jp", name: "Japanese", level: "Native" },
-      { code: "us", name: "English", level: "Professional" },
-      { code: "br", name: "Portuguese (Brazil)" },
-      { code: "es", name: "Spanish" },
-    ],
-  },
-  footer: { tagline: "Design, motion & code — crafted in Tokyo.", rights: "All rights reserved.", backTop: "Back to top", crafted: "Made with Next.js, Canvas & a little washi.", explore: "Explore" },
   lightbox: { close: "Close", prev: "Previous work", next: "Next work" },
   intro: { skip: "Skip intro" },
 };
 
 const pt: Dict = {
-  nav: { home: "Início", about: "Sobre", collection: "Japão", works: "Trabalhos", motion: "Vídeo", studio: "Estúdio IA", experience: "Trajetória", toolkit: "Ferramentas", menu: "Menu", close: "Fechar", language: "Idioma", cta: "Ver trabalhos" },
-  hero: {
-    kicker: "Desenvolvedor Criativo · Tóquio",
-    titleA: "Design, vídeo",
-    titleHighlight: "& código",
-    titleB: "com cuidado japonês.",
-    lead: "Dez anos criando marcas, filmes e sites rápidos — onde a direção de arte encontra os dados e cada quadro tem um propósito.",
-    ctaWorks: "Ver trabalhos",
-    ctaAbout: "Minha história",
-    disciplines: ["Marca & Gráfico", "Vídeo & Motion", "Dev Criativo"],
-    years: "Anos de criação",
-    edits: "Edições de vídeo",
-    pages: "Páginas lançadas",
-    scroll: "Role",
-    rec: "REC",
+  nav: {
+    home: "Início",
+    projects: "Projetos",
+    about: "Sobre",
+    skills: "Habilidades",
+    collection: "Japão",
+    works: "Design",
+    motion: "Vídeo",
+    studio: "Estúdio IA",
+    menu: "Menu",
+    close: "Fechar",
+    language: "Idioma",
+    cta: "Ver projetos",
   },
-  impact: {
-    eyebrow: "Impacto",
-    title: "Criatividade que se mede.",
-    items: [
-      { value: 35, suffix: "%", label: "Mais rápido", detail: "Produção de landing pages com componentes reutilizáveis" },
-      { value: 27, suffix: "%", label: "Maior", detail: "Taxa de conclusão de vídeos em testes criativos" },
-      { value: 18, suffix: "%", label: "Aumento", detail: "Conversão de lead para consultoria em clientes recorrentes" },
-      { value: 30, suffix: "%", label: "Mais ágil", detail: "Tempo médio de revisão com briefings padronizados" },
-    ],
+  hero: {
+    kicker: "Desenvolvedor Full-Stack Web & Mobile · Tóquio",
+    titleA: "Web, mobile",
+    titleHighlight: "& produtos com IA",
+    titleB: "feitos com cuidado japonês.",
+    lead: "Projeto, desenvolvo e lanço plataformas web, apps nativos e multiplataforma e produtos com IA — do primeiro wireframe a um lançamento rápido e seguro.",
+    ctaWorks: "Ver projetos",
+    ctaAbout: "Sobre mim",
+    disciplines: ["Plataformas Web", "Apps Mobile", "IA & Automação"],
+    years: "Anos desenvolvendo",
+    projects: "Projetos em destaque",
+    tech: "Tecnologias",
+    scroll: "Role",
+    rec: "AO VIVO",
+  },
+  showcase: {
+    eyebrow: "Projetos selecionados · 制作実績",
+    title: "Produtos que projetei, desenvolvi e lancei.",
+    body: "Plataformas web, apps mobile e produtos com IA para e-commerce, saúde, viagens, mídia e SaaS — cada um feito para usuários reais e crescimento real.",
+    stats: { projects: "projetos", web: "plataformas web", mobile: "apps mobile", ai: "com IA" },
+    spotlight: "Destaques",
+    allTitle: "Todos os projetos",
+    filters: { all: "Todos", web: "Web", mobile: "Mobile", ai: "Com IA", commerce: "E-commerce", health: "Saúde & beleza", travel: "Viagens" },
+    sectors: {
+      commerce: "E-commerce",
+      health: "Saúde & beleza",
+      travel: "Viagens & hotelaria",
+      saas: "SaaS",
+      media: "Mídia",
+      education: "Educação",
+      sports: "Esportes",
+      property: "Imóveis",
+      social: "Social",
+      food: "Delivery de comida",
+      creative: "IA criativa",
+      automation: "Automação",
+    },
+    platforms: { web: "Web", mobile: "App mobile", bot: "Chatbot" },
+    aiBadge: "IA",
+    concept: "Conceito de redesign",
+    stack: "Tecnologias",
+    view: "Ver projeto",
+    zoom: "Ampliar",
+    unzoom: "Ajustar à tela",
+    close: "Fechar",
+    prev: "Projeto anterior",
+    next: "Próximo projeto",
+    more: "Ver mais projetos",
+    less: "Ver menos",
+    play: "Reproduzir destaques",
+    pause: "Pausar destaques",
   },
   about: {
     eyebrow: "Sobre · 私について",
-    title: "Uma mente de estúdio, várias disciplinas.",
-    body: "Sou o Ravi, desenvolvedor criativo e profissional de marketing multidisciplinar em Tóquio. Uno produção prática — identidade, edição, motion e web responsiva — com análise de dados, gestão de stakeholders e processos, para que as marcas sejam coesas e as campanhas realmente performem.",
-    quote: "Simplicidade é a forma do respeito pelo público.",
+    title: "Um desenvolvedor, o produto inteiro.",
+    body: "Sou o Ravi, desenvolvedor full-stack web e mobile em Tóquio. Levo produtos da ideia ao lançamento — UX/UI, front-end, APIs, bancos de dados, nuvem e integração de IA — para startups e marcas de e-commerce, saúde, viagens, mídia e SaaS. Valorizo arquitetura limpa, experiências rápidas e seguras e interfaces que as pessoas realmente gostam de usar.",
+    quote: "Simplicidade é a forma do respeito pelo usuário.",
     location: "Tóquio, Japão",
-    expertiseTitle: "Especialidades",
-    expertise: [
-      { title: "Marca & Gráfico", items: "Identidade visual · Direção de arte · Impresso & digital · Tipografia · UI/UX · Apresentações" },
-      { title: "Vídeo & Motion", items: "Storyboard · Edição comercial · Motion graphics · Cor & som · Vídeo vertical" },
-      { title: "Desenvolvimento Criativo", items: "React · Next.js · TypeScript · Interfaces acessíveis · Integração CMS · Performance" },
-      { title: "Marketing & Crescimento", items: "SEO · CRO · Criativos de mídia paga · Relatórios GA4 · CRM · Propostas" },
-    ],
+    expertiseTitle: "O que eu construo",
+    expertise: [{ title: "Plataformas Web", items: "React · Next.js · Vue · Nuxt · UI responsiva · Performance · Segurança web" }, { title: "Apps Mobile", items: "Swift & SwiftUI · Kotlin · React Native · Flutter · Expo · Publicação nas lojas" }, { title: "IA & Automação", items: "OpenAI · LangChain · RAG · Bancos vetoriais · Sistemas multiagente · n8n · Chatbots" }, { title: "Back-end & Nuvem", items: "Node.js · NestJS · Laravel · Django · FastAPI · PostgreSQL · AWS · Docker · CI/CD" }],
+  },
+  skills: {
+    eyebrow: "Habilidades · 技術",
+    title: "Um kit full-stack, do pixel à produção.",
+    body: "As linguagens, frameworks e plataformas que uso todos os dias para projetar, desenvolver, automatizar e escalar produtos na web e no mobile.",
+    sphereHint: "Arraste a esfera",
+    count: "habilidades",
+    disciplines: "áreas",
+    groups: {
+      web: "Desenvolvimento Web",
+      frontend: "Frameworks Front-End & UI",
+      backend: "Back-End & Servidores",
+      data: "Bancos de Dados & Nuvem",
+      ai: "IA & Automação",
+      bots: "Chatbots & Integrações",
+      tools: "Ferramentas & Metodologias",
+      mobile: "Desenvolvimento Mobile",
+    },
+    sets: { ios: "iOS", android: "Android", cross: "Multiplataforma" },
   },
   collection: {
     eyebrow: "Coleção Japão · 日本",
@@ -272,9 +319,9 @@ const pt: Dict = {
     next: "Próximo",
   },
   works: {
-    eyebrow: "Portfólio · 作品",
-    title: "Trabalhos selecionados",
-    body: "Interfaces, identidades, tipografia e vestuário — cada peça moldada ao seu propósito.",
+    eyebrow: "Arquivo de design · 作品",
+    title: "Design visual & conceitos de UI",
+    body: "Pôsteres de UI, identidades, tipografia e vestuário — o olhar de design por trás de cada produto.",
     more: "Ver mais trabalhos",
     less: "Ver menos",
     open: "Abrir",
@@ -318,121 +365,111 @@ const pt: Dict = {
       { title: "Entrega em todo lugar", body: "Masters em 4K e cortes verticais para cada formato das redes." },
     ],
   },
-  experience: {
-    eyebrow: "Trajetória · 経歴",
-    title: "Uma década, pergaminho a pergaminho.",
-    roles: [
-      {
-        role: "Desenvolvedor Criativo & Consultor de Marketing Independente", company: "Prática Independente", place: "Tóquio / Remoto", period: "2023 — Atual",
-        bullets: [
-          "Lidera projetos de marca, web, vídeo e campanhas para 12 clientes B2B e de consumo.",
-          "Lançou 20+ landing pages e microsites com React e Next.js — produção 35% mais rápida.",
-          "Produziu 100+ edições promocionais e explicativos; conclusão de vídeo 27% maior.",
-          "Integrou relatórios GA4, Looker Studio e HubSpot — 18% mais conversão para consultoria.",
-        ],
-      },
-      {
-        role: "Designer de Experiência Digital & Growth Marketing", company: "Asterwave Digital K.K.", place: "Tóquio", period: "2019 — 2022",
-        bullets: [
-          "Responsável pela produção visual de lançamentos SaaS e campanhas de geração de demanda.",
-          "Editou demos de produto, cases de clientes e templates de motion bilíngues JP/EN.",
-          "Aumentou o CTR das campanhas em 21% com e-mail, SEO e testes A/B.",
-          "Criou uma biblioteca de componentes no Figma que reduziu o retrabalho em 25%.",
-        ],
-      },
-      {
-        role: "Designer Gráfico & Editor de Vídeo", company: "Kogane Creative Studio", place: "Osaka", period: "2016 — 2019",
-        bullets: [
-          "Criou logos, layouts editoriais, embalagens e templates sociais para varejo e hotelaria.",
-          "Editou filmes promocionais e comerciais curtos, do storyboard ao som.",
-          "Coordenou revisões, licenças e entregas para 15+ contas recorrentes.",
-        ],
-      },
-    ],
+  footer: {
+    tagline: "Web, mobile & IA — criados em Tóquio.",
+    rights: "Todos os direitos reservados.",
+    backTop: "Voltar ao topo",
+    crafted: "Feito com Next.js, Canvas e um pouco de washi.",
+    explore: "Explorar",
   },
-  projects: {
-    eyebrow: "Estudos de caso · 事例",
-    title: "Projetos com pulso.",
-    items: [
-      { year: "2025", title: "Lançamento Integrado de Produto SaaS", body: "Identidade unificada, demo de 90 segundos, 12 variações para social pago e site Next.js com rastreamento.", metric: "−32%", metricLabel: "tempo de produção de peças" },
-      { year: "2024", title: "Sales Enablement & Relatórios", body: "Decks modulares, templates de proposta, layouts de cases e dashboards ligados ao CRM.", metric: "−40%", metricLabel: "tempo de preparo de propostas" },
-      { year: "2021", title: "Geração de Demanda com Vídeo", body: "Série educativa em seis partes com legendas, criativos de landing page e testes de thumbnail.", metric: "+21%", metricLabel: "CTR das campanhas" },
-    ],
-  },
-  toolkit: {
-    eyebrow: "Ferramentas · 道具",
-    title: "As ferramentas por trás do ofício.",
-    body: "Um estúdio inteiro de softwares, usados com fluência em design, vídeo, código e crescimento.",
-    sphereHint: "Arraste a esfera",
-    groups: [
-      { name: "Design", tools: toolsEn[0].tools },
-      { name: "Vídeo", tools: toolsEn[1].tools },
-      { name: "Web", tools: toolsEn[2].tools },
-      { name: "Marketing", tools: toolsEn[3].tools },
-      { name: "Operações", tools: toolsEn[4].tools },
-    ],
-    educationTitle: "Formação",
-    degree: "Bacharelado em Belas Artes, Design Gráfico",
-    school: "Tama Art University, Tóquio",
-    date: "2016",
-    certTitle: "Certificações",
-    certs: [
-      { name: "Certificação Google Analytics", issuer: "Google Skillshop", year: "2023" },
-      { name: "Adobe Certified Professional — Design Visual (Photoshop)", issuer: "Adobe", year: "2022" },
-    ],
-    languagesTitle: "Idiomas",
-    languages: [
-      { code: "jp", name: "Japonês", level: "Nativo" },
-      { code: "us", name: "Inglês", level: "Profissional" },
-      { code: "br", name: "Português (Brasil)" },
-      { code: "es", name: "Espanhol" },
-    ],
-  },
-  footer: { tagline: "Design, vídeo & código — criados em Tóquio.", rights: "Todos os direitos reservados.", backTop: "Voltar ao topo", crafted: "Feito com Next.js, Canvas e um pouco de washi.", explore: "Explorar" },
   lightbox: { close: "Fechar", prev: "Trabalho anterior", next: "Próximo trabalho" },
   intro: { skip: "Pular intro" },
 };
 
 const es: Dict = {
-  nav: { home: "Inicio", about: "Sobre mí", collection: "Japón", works: "Trabajos", motion: "Vídeo", studio: "Estudio IA", experience: "Trayectoria", toolkit: "Herramientas", menu: "Menú", close: "Cerrar", language: "Idioma", cta: "Ver trabajos" },
-  hero: {
-    kicker: "Desarrollador Creativo · Tokio",
-    titleA: "Diseño, vídeo",
-    titleHighlight: "y código",
-    titleB: "con cuidado japonés.",
-    lead: "Diez años creando marcas, películas y webs rápidas — donde la dirección de arte se une a los datos y cada fotograma tiene un propósito.",
-    ctaWorks: "Ver trabajos",
-    ctaAbout: "Mi historia",
-    disciplines: ["Marca y Gráfico", "Vídeo y Motion", "Dev Creativo"],
-    years: "Años creando",
-    edits: "Ediciones de vídeo",
-    pages: "Páginas lanzadas",
-    scroll: "Desliza",
-    rec: "REC",
+  nav: {
+    home: "Inicio",
+    projects: "Proyectos",
+    about: "Sobre mí",
+    skills: "Habilidades",
+    collection: "Japón",
+    works: "Diseño",
+    motion: "Vídeo",
+    studio: "Estudio IA",
+    menu: "Menú",
+    close: "Cerrar",
+    language: "Idioma",
+    cta: "Ver proyectos",
   },
-  impact: {
-    eyebrow: "Impacto",
-    title: "Creatividad que se mide.",
-    items: [
-      { value: 35, suffix: "%", label: "Más rápido", detail: "Producción de landing pages con componentes reutilizables" },
-      { value: 27, suffix: "%", label: "Mayor", detail: "Tasa de finalización de vídeo en pruebas creativas" },
-      { value: 18, suffix: "%", label: "Aumento", detail: "Conversión de lead a consulta en clientes recurrentes" },
-      { value: 30, suffix: "%", label: "Más ágil", detail: "Tiempo medio de revisión con briefs estandarizados" },
-    ],
+  hero: {
+    kicker: "Desarrollador Full-Stack Web y Móvil · Tokio",
+    titleA: "Web, móvil",
+    titleHighlight: "y productos con IA",
+    titleB: "hechos con cuidado japonés.",
+    lead: "Diseño, desarrollo y lanzo plataformas web, apps nativas y multiplataforma y productos con IA: del primer wireframe a un lanzamiento rápido y seguro.",
+    ctaWorks: "Ver proyectos",
+    ctaAbout: "Sobre mí",
+    disciplines: ["Plataformas Web", "Apps Móviles", "IA y Automatización"],
+    years: "Años desarrollando",
+    projects: "Proyectos destacados",
+    tech: "Tecnologías",
+    scroll: "Desliza",
+    rec: "EN VIVO",
+  },
+  showcase: {
+    eyebrow: "Proyectos seleccionados · 制作実績",
+    title: "Productos que he diseñado, desarrollado y lanzado.",
+    body: "Plataformas web, apps móviles y productos con IA para e-commerce, salud, viajes, medios y SaaS, cada uno creado para usuarios reales y crecimiento real.",
+    stats: { projects: "proyectos", web: "plataformas web", mobile: "apps móviles", ai: "con IA" },
+    spotlight: "Destacados",
+    allTitle: "Todos los proyectos",
+    filters: { all: "Todos", web: "Web", mobile: "Móvil", ai: "Con IA", commerce: "E-commerce", health: "Salud y belleza", travel: "Viajes" },
+    sectors: {
+      commerce: "E-commerce",
+      health: "Salud y belleza",
+      travel: "Viajes y hotelería",
+      saas: "SaaS",
+      media: "Medios",
+      education: "Educación",
+      sports: "Deportes",
+      property: "Inmobiliaria",
+      social: "Social",
+      food: "Delivery de comida",
+      creative: "IA creativa",
+      automation: "Automatización",
+    },
+    platforms: { web: "Web", mobile: "App móvil", bot: "Chatbot" },
+    aiBadge: "IA",
+    concept: "Concepto de rediseño",
+    stack: "Tecnologías",
+    view: "Ver proyecto",
+    zoom: "Ampliar",
+    unzoom: "Ajustar a la pantalla",
+    close: "Cerrar",
+    prev: "Proyecto anterior",
+    next: "Proyecto siguiente",
+    more: "Ver más proyectos",
+    less: "Ver menos",
+    play: "Reproducir destacados",
+    pause: "Pausar destacados",
   },
   about: {
     eyebrow: "Sobre mí · 私について",
-    title: "Una mente de estudio, muchas disciplinas.",
-    body: "Soy Ravi, desarrollador creativo y especialista en marketing multidisciplinar en Tokio. Combino producción práctica — identidad, edición, motion y web responsive — con analítica, gestión de stakeholders y mejora de procesos, para que las marcas sean coherentes y las campañas den resultados.",
-    quote: "La sencillez es la forma del respeto hacia quien mira.",
+    title: "Un desarrollador, todo el producto.",
+    body: "Soy Ravi, desarrollador full-stack web y móvil en Tokio. Llevo productos de la idea al lanzamiento — UX/UI, front-end, APIs, bases de datos, nube e integración de IA — para startups y marcas de e-commerce, salud, viajes, medios y SaaS. Me importan la arquitectura limpia, las experiencias rápidas y seguras y las interfaces que la gente disfruta de verdad.",
+    quote: "La sencillez es la forma del respeto por el usuario.",
     location: "Tokio, Japón",
-    expertiseTitle: "Especialidades",
-    expertise: [
-      { title: "Marca y Gráfico", items: "Identidad visual · Dirección de arte · Impreso y digital · Tipografía · UI/UX · Presentaciones" },
-      { title: "Vídeo y Motion", items: "Storyboard · Edición comercial · Motion graphics · Color y sonido · Vídeo vertical" },
-      { title: "Desarrollo Creativo", items: "React · Next.js · TypeScript · Interfaces accesibles · Integración CMS · Rendimiento" },
-      { title: "Marketing y Crecimiento", items: "SEO · CRO · Creatividades de pago · Informes GA4 · CRM · Propuestas" },
-    ],
+    expertiseTitle: "Lo que construyo",
+    expertise: [{ title: "Plataformas Web", items: "React · Next.js · Vue · Nuxt · UI responsive · Rendimiento · Seguridad web" }, { title: "Apps Móviles", items: "Swift y SwiftUI · Kotlin · React Native · Flutter · Expo · Publicación en tiendas" }, { title: "IA y Automatización", items: "OpenAI · LangChain · RAG · Bases vectoriales · Sistemas multiagente · n8n · Chatbots" }, { title: "Back-end y Nube", items: "Node.js · NestJS · Laravel · Django · FastAPI · PostgreSQL · AWS · Docker · CI/CD" }],
+  },
+  skills: {
+    eyebrow: "Habilidades · 技術",
+    title: "Un kit full-stack, del píxel a producción.",
+    body: "Los lenguajes, frameworks y plataformas que uso cada día para diseñar, desarrollar, automatizar y escalar productos web y móviles.",
+    sphereHint: "Arrastra la esfera",
+    count: "habilidades",
+    disciplines: "áreas",
+    groups: {
+      web: "Desarrollo Web",
+      frontend: "Frameworks Front-End y UI",
+      backend: "Back-End y Servidores",
+      data: "Bases de Datos y Nube",
+      ai: "IA y Automatización",
+      bots: "Chatbots e Integraciones",
+      tools: "Herramientas y Metodologías",
+      mobile: "Desarrollo Móvil",
+    },
+    sets: { ios: "iOS", android: "Android", cross: "Multiplataforma" },
   },
   collection: {
     eyebrow: "Colección Japón · 日本",
@@ -443,9 +480,9 @@ const es: Dict = {
     next: "Siguiente",
   },
   works: {
-    eyebrow: "Portafolio · 作品",
-    title: "Trabajos seleccionados",
-    body: "Interfaces, identidades, tipografía y moda — cada pieza pensada para su propósito.",
+    eyebrow: "Archivo de diseño · 作品",
+    title: "Diseño visual y conceptos de UI",
+    body: "Pósteres de UI, identidades, tipografía y ropa: el oficio de diseño detrás de cada producto.",
     more: "Ver más trabajos",
     less: "Ver menos",
     open: "Abrir",
@@ -489,77 +526,13 @@ const es: Dict = {
       { title: "Entrega en todas partes", body: "Masters en 4K y cortes verticales para cada formato social." },
     ],
   },
-  experience: {
-    eyebrow: "Trayectoria · 経歴",
-    title: "Una década, pergamino a pergamino.",
-    roles: [
-      {
-        role: "Desarrollador Creativo y Consultor de Marketing Independiente", company: "Práctica Independiente", place: "Tokio / Remoto", period: "2023 — Actualidad",
-        bullets: [
-          "Dirige proyectos de marca, web, vídeo y campañas para 12 clientes B2B y de consumo.",
-          "Lanzó más de 20 landing pages y micrositios con React y Next.js — producción un 35% más rápida.",
-          "Produjo más de 100 ediciones promocionales; finalización de vídeo un 27% mayor.",
-          "Integró informes GA4, Looker Studio y HubSpot — un 18% más de conversión a consulta.",
-        ],
-      },
-      {
-        role: "Diseñador de Experiencia Digital y Growth Marketing", company: "Asterwave Digital K.K.", place: "Tokio", period: "2019 — 2022",
-        bullets: [
-          "Responsable de la producción visual de lanzamientos SaaS y campañas de demanda.",
-          "Editó demos de producto, casos de clientes y plantillas de motion bilingües JP/EN.",
-          "Aumentó el CTR de campañas un 21% con email, SEO y pruebas A/B.",
-          "Creó una librería de componentes en Figma que redujo el retrabajo un 25%.",
-        ],
-      },
-      {
-        role: "Diseñador Gráfico y Editor de Vídeo", company: "Kogane Creative Studio", place: "Osaka", period: "2016 — 2019",
-        bullets: [
-          "Diseñó logos, maquetas editoriales, packaging y plantillas sociales para retail y hostelería.",
-          "Editó películas promocionales y anuncios cortos, del storyboard al sonido.",
-          "Coordinó revisiones, licencias y entregas para más de 15 cuentas recurrentes.",
-        ],
-      },
-    ],
+  footer: {
+    tagline: "Web, móvil e IA — hechos en Tokio.",
+    rights: "Todos los derechos reservados.",
+    backTop: "Volver arriba",
+    crafted: "Hecho con Next.js, Canvas y un poco de washi.",
+    explore: "Explorar",
   },
-  projects: {
-    eyebrow: "Casos · 事例",
-    title: "Proyectos con pulso.",
-    items: [
-      { year: "2025", title: "Lanzamiento Integrado de Producto SaaS", body: "Identidad unificada, demo de 90 segundos, 12 variantes para social de pago y web Next.js con medición.", metric: "−32%", metricLabel: "tiempo de producción de piezas" },
-      { year: "2024", title: "Sales Enablement y Reporting", body: "Presentaciones modulares, plantillas de propuesta, casos de estudio y dashboards conectados al CRM.", metric: "−40%", metricLabel: "tiempo de preparación de propuestas" },
-      { year: "2021", title: "Generación de Demanda con Vídeo", body: "Serie educativa de seis capítulos con subtítulos, creatividades de landing y pruebas de miniaturas.", metric: "+21%", metricLabel: "CTR de campañas" },
-    ],
-  },
-  toolkit: {
-    eyebrow: "Herramientas · 道具",
-    title: "Las herramientas detrás del oficio.",
-    body: "Todo un estudio de software, usado con soltura en diseño, vídeo, código y crecimiento.",
-    sphereHint: "Arrastra la esfera",
-    groups: [
-      { name: "Diseño", tools: toolsEn[0].tools },
-      { name: "Vídeo", tools: toolsEn[1].tools },
-      { name: "Web", tools: toolsEn[2].tools },
-      { name: "Marketing", tools: toolsEn[3].tools },
-      { name: "Operaciones", tools: toolsEn[4].tools },
-    ],
-    educationTitle: "Formación",
-    degree: "Licenciatura en Bellas Artes, Diseño Gráfico",
-    school: "Tama Art University, Tokio",
-    date: "2016",
-    certTitle: "Certificaciones",
-    certs: [
-      { name: "Certificación Google Analytics", issuer: "Google Skillshop", year: "2023" },
-      { name: "Adobe Certified Professional — Diseño Visual (Photoshop)", issuer: "Adobe", year: "2022" },
-    ],
-    languagesTitle: "Idiomas",
-    languages: [
-      { code: "jp", name: "Japonés", level: "Nativo" },
-      { code: "us", name: "Inglés", level: "Profesional" },
-      { code: "br", name: "Portugués (Brasil)" },
-      { code: "es", name: "Español" },
-    ],
-  },
-  footer: { tagline: "Diseño, vídeo y código — hechos en Tokio.", rights: "Todos los derechos reservados.", backTop: "Volver arriba", crafted: "Hecho con Next.js, Canvas y un poco de washi.", explore: "Explorar" },
   lightbox: { close: "Cerrar", prev: "Trabajo anterior", next: "Trabajo siguiente" },
   intro: { skip: "Saltar intro" },
 };

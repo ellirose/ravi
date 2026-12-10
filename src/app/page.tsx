@@ -3,14 +3,12 @@ import { Header } from "@/components/Header";
 import { IntroScene } from "@/components/intro/IntroScene";
 import { LightboxProvider } from "@/components/Lightbox";
 import { About } from "@/components/sections/About";
-import { Experience } from "@/components/sections/Experience";
 import { Hero } from "@/components/sections/Hero";
-import { Impact } from "@/components/sections/Impact";
 import { JapanCollection } from "@/components/sections/JapanCollection";
 import { Motion } from "@/components/sections/Motion";
 import { Projects } from "@/components/sections/Projects";
+import { Skills } from "@/components/sections/Skills";
 import { Studio } from "@/components/sections/Studio";
-import { Toolkit } from "@/components/sections/Toolkit";
 import { Works } from "@/components/sections/Works";
 
 export default function Home() {
@@ -20,15 +18,13 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        <Impact />
+        <Projects />
         <About />
+        <Skills />
+        <Studio />
         <JapanCollection />
         <Works />
         <Motion />
-        <Studio />
-        <Experience />
-        <Projects />
-        <Toolkit />
       </main>
       <Footer />
     </LightboxProvider>

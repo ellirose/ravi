@@ -20,7 +20,7 @@ function ToriiIcon({ className = "" }: { className?: string }) {
 export function Footer() {
   const { t } = useI18n();
   const labels: Record<(typeof sectionIds)[number], string> = {
-    about: t.nav.about, collection: t.nav.collection, works: t.nav.works, motion: t.nav.motion, studio: t.nav.studio, experience: t.nav.experience, toolkit: t.nav.toolkit,
+    projects: t.nav.projects, about: t.nav.about, skills: t.nav.skills, studio: t.nav.studio, collection: t.nav.collection, works: t.nav.works, motion: t.nav.motion,
   };
   return (
     <footer className="tex tex-wood relative overflow-hidden bg-hinoki/60">

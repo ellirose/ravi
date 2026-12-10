@@ -1,17 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowDown, ArrowRight, Clapperboard, CodeXml, Palette, Play } from "lucide-react";
+import { ArrowDown, ArrowRight, BrainCircuit, Globe, LayoutGrid, Smartphone } from "lucide-react";
 import { SakuraCanvas } from "../canvas/SakuraCanvas";
 import { LoopVideo, Timecode } from "../LoopVideo";
 import { Reveal, Tilt } from "../motion";
 import { useI18n } from "@/i18n/LanguageProvider";
-import { reelWorks } from "@/data/works";
+import { projects, projectSrc, projectStats } from "@/data/projects";
+import { skillCount } from "@/data/skills";
 
 const disciplineIcons = [
-  { Icon: Palette, tone: "bg-shu-soft text-shu" },
-  { Icon: Clapperboard, tone: "bg-ai-soft text-ai" },
-  { Icon: CodeXml, tone: "bg-matcha-soft text-matcha" },
+  { Icon: Globe, tone: "bg-shu-soft text-shu" },
+  { Icon: Smartphone, tone: "bg-ai-soft text-ai" },
+  { Icon: BrainCircuit, tone: "bg-matcha-soft text-matcha" },
 ];
 
 /** Stylised Mt. Fuji + ridges — flat fills, no gradients. */
@@ -27,16 +28,17 @@ function Mountains({ className = "" }: { className?: string }) {
 }
 
 function FilmReel() {
-  const items = [...reelWorks, ...reelWorks];
+  const reel = projects.slice(0, 10);
+  const items = [...reel, ...reel];
   return (
-    <div className="pointer-events-none absolute top-0 right-3 bottom-0 hidden w-[118px] overflow-hidden 2xl:block" aria-hidden>
+    <div className="pointer-events-none absolute top-28 right-3 bottom-0 hidden w-[118px] overflow-hidden 2xl:block" aria-hidden>
       <div className="absolute inset-y-0 left-0 w-full rounded-[22px] bg-sumi/90 shadow-float" />
       <div className="film-holes absolute inset-y-0 left-1.5 w-3 opacity-80" />
       <div className="film-holes absolute inset-y-0 right-1.5 w-3 opacity-80" />
       <div className="animate-reel absolute inset-x-5 top-0 flex flex-col gap-3 py-3">
         {items.map((w, i) => (
           <div key={`${w.id}-${i}`} className="relative aspect-[3/4] w-full overflow-hidden rounded-lg bg-paper/10">
-            <Image src={w.src} alt="" fill sizes="80px" className="object-cover" />
+            <Image src={projectSrc(w)} alt="" fill sizes="160px" className="object-cover" />
           </div>
         ))}
       </div>
@@ -76,7 +78,7 @@ export function Hero() {
           </Reveal>
 
           <Reveal variant="up" delay={340} className="mt-6 flex flex-wrap items-center gap-2.5 sm:mt-7 sm:gap-3">
-            <a href="#works" className="group inline-flex h-12 items-center gap-2.5 rounded-full bg-shu pr-1.5 pl-5 text-base font-semibold sm:h-14 sm:gap-3 sm:pr-2 sm:pl-7 sm:text-lg text-white shadow-[0_18px_30px_-12px_rgb(224_74_60/0.6)] transition hover:-translate-y-0.5 hover:bg-shu-deep">
+            <a href="#projects" className="group inline-flex h-12 items-center gap-2.5 rounded-full bg-shu pr-1.5 pl-5 text-base font-semibold sm:h-14 sm:gap-3 sm:pr-2 sm:pl-7 sm:text-lg text-white shadow-[0_18px_30px_-12px_rgb(224_74_60/0.6)] transition hover:-translate-y-0.5 hover:bg-shu-deep">
               {h.ctaWorks}
               <span className="grid size-9 place-items-center rounded-full bg-white/20 transition-transform duration-500 group-hover:translate-x-1 sm:size-10">
                 <ArrowRight className="size-5" strokeWidth={2.5} />
@@ -124,7 +126,7 @@ export function Hero() {
           </Reveal>
 
           {/* Vertical Japanese — design · film · development */}
-          <span aria-hidden className="tategaki absolute top-[6%] left-[2%] hidden font-jp text-xl font-bold text-sumi/70 lg:block">デザイン・映像・開発</span>
+          <span aria-hidden className="tategaki absolute top-[6%] left-[2%] hidden font-jp text-xl font-bold text-sumi/70 lg:block">ウェブ・モバイル・人工知能</span>
 
           {/* Marumado round window with sakura loop video */}
           <Reveal variant="scale" delay={250} className="absolute bottom-[1%] left-[4%] z-20 aspect-square w-[38%] lg:left-[0%] lg:w-[36%]">
@@ -148,18 +150,18 @@ export function Hero() {
           <Reveal variant="left" delay={520} className="absolute right-0 bottom-[22%] z-20 lg:right-[2%]">
             <div className="animate-float flex items-center gap-3 rounded-full border border-sumi/6 bg-paper/92 py-2 pr-5 pl-2 shadow-lift backdrop-blur [animation-delay:-3s]">
               <span className="grid size-11 place-items-center rounded-full bg-ai text-white">
-                <Play className="size-5 translate-x-px" fill="currentColor" />
+                <LayoutGrid className="size-5" strokeWidth={2.2} />
               </span>
               <span>
-                <span className="block font-display text-2xl leading-none font-semibold">100+</span>
-                <span className="block text-xs font-semibold text-sumi-soft">{h.edits}</span>
+                <span className="block font-display text-2xl leading-none font-semibold">{projectStats.total}</span>
+                <span className="block text-xs font-semibold text-sumi-soft">{h.projects}</span>
               </span>
             </div>
           </Reveal>
           <Reveal variant="left" delay={620} className="absolute top-[4%] right-0 z-20 hidden lg:block">
             <div className="animate-float rounded-[22px] border border-sumi/6 bg-paper/92 px-4 py-3 shadow-lift backdrop-blur [animation-delay:-5s]">
-              <span className="block font-display text-2xl leading-none font-semibold">20<span className="text-matcha">+</span></span>
-              <span className="block text-xs font-semibold text-sumi-soft">{h.pages}</span>
+              <span className="block font-display text-2xl leading-none font-semibold">{skillCount}<span className="text-matcha">+</span></span>
+              <span className="block text-xs font-semibold text-sumi-soft">{h.tech}</span>
             </div>
           </Reveal>
         </div>
@@ -167,7 +169,7 @@ export function Hero() {
 
       <FilmReel />
 
-      <a href="#impact" className="group absolute bottom-5 left-1/2 z-30 hidden -translate-x-1/2 flex-col items-center gap-1 text-xs font-bold tracking-[0.3em] text-sumi-soft uppercase lg:flex">
+      <a href="#projects" className="group absolute bottom-5 left-1/2 z-30 hidden -translate-x-1/2 flex-col items-center gap-1 text-xs font-bold tracking-[0.3em] text-sumi-soft uppercase lg:flex">
         {h.scroll}
         <span className="grid size-10 place-items-center rounded-full border border-sumi/15 bg-paper/70 transition group-hover:translate-y-1 group-hover:border-shu group-hover:text-shu">
           <ArrowDown className="size-4" strokeWidth={2.5} />

@@ -52,15 +52,3 @@ export const japanCollection = [
   "japan-think-again-flyer",
   "visit-japan-landing",
 ].map((id) => works.find((w) => w.id === id)!).filter(Boolean);
-
-/** Thumbnails for the hero film reel. */
-export const reelWorks = [
-  "japan-landing-pagoda",
-  "rome-travel-app",
-  "m-logo-floral-pink",
-  "tennis-club-outfit",
-  "namibia-safari-app",
-  "strawberry-alphabet",
-  "travel-agency-claymorphism",
-  "eagle-emblem-logo",
-].map((id) => works.find((w) => w.id === id)!).filter(Boolean);
