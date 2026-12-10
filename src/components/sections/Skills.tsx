@@ -1,6 +1,6 @@
 "use client";
 
-import { Apple, Atom, BrainCircuit, CodeXml, Database, Hand, Layers, MessagesSquare, Server, Smartphone, Wrench, type LucideIcon } from "lucide-react";
+import { Apple, Atom, BrainCircuit, Clapperboard, CodeXml, Database, Hand, Layers, MessagesSquare, PenTool, Server, Smartphone, Wrench, type LucideIcon } from "lucide-react";
 import { skillCount, skillGroups, sphereGroups, type SkillSet } from "@/data/skills";
 import { useI18n } from "@/i18n/LanguageProvider";
 import { ToolSphere, GROUP_COLORS } from "../canvas/ToolSphere";
@@ -15,6 +15,8 @@ const groupStyle: Record<string, { Icon: LucideIcon; kanji: string }> = {
   bots: { Icon: MessagesSquare, kanji: "話" },
   tools: { Icon: Wrench, kanji: "道" },
   mobile: { Icon: Smartphone, kanji: "携" },
+  design: { Icon: PenTool, kanji: "彩" },
+  video: { Icon: Clapperboard, kanji: "映" },
 };
 const setIcon: Record<NonNullable<SkillSet["label"]>, LucideIcon> = { ios: Apple, android: Smartphone, cross: Layers };
 

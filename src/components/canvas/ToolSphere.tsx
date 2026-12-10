@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { fitCanvas, prefersReducedMotion } from "./utils";
 
-export const GROUP_COLORS = ["#e04a3c", "#34508f", "#7f9f5a", "#c19a4e", "#d9738a", "#3f8ea8", "#6b6f80", "#9a6fb0"];
+export const GROUP_COLORS = ["#e04a3c", "#34508f", "#7f9f5a", "#c19a4e", "#d9738a", "#3f8ea8", "#6b6f80", "#9a6fb0", "#d9822b", "#2f8f74"];
 
 /**
  * A 3D sphere of tool names (Fibonacci distribution) with perspective

@@ -43,7 +43,7 @@ export function Logo({ compact = false, className = "" }: { compact?: boolean; c
           <span className="font-display text-[1.3rem] font-semibold tracking-tight whitespace-nowrap text-sumi sm:text-[1.45rem]">
             Ravi <span className="text-shu">Y.T.</span>
           </span>
-          <span className="mt-1 hidden text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-sumi-soft sm:block">Web &amp; Mobile Developer</span>
+          <span className="mt-1 hidden text-[0.68rem] font-semibold uppercase tracking-[0.28em] text-sumi-soft sm:block">Dev · Design · Video</span>
         </span>
       )}
     </span>

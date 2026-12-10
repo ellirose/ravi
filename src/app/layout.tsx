@@ -10,12 +10,12 @@ const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin", "lat
 const shippori = Shippori_Mincho_B1({ variable: "--font-shippori", weight: ["500", "700"], subsets: ["latin"], display: "swap", preload: false });
 
 export const metadata: Metadata = {
-  title: "Ravi Y.T. — Full-Stack Web & Mobile Developer · Tokyo",
+  title: "Ravi Y.T. — Developer, Graphic Designer & Video Producer · Tokyo",
   description:
-    "Portfolio of Ravi Y.T., a Tokyo-based full-stack web and mobile developer building web platforms, iOS / Android apps and AI-powered products.",
+    "Portfolio of Ravi Y.T., a Tokyo-based full-stack web & mobile developer, graphic designer and video producer — web platforms, iOS / Android apps, AI products, brand design and video.",
   openGraph: {
-    title: "Ravi Y.T. — Full-Stack Web & Mobile Developer · Tokyo",
-    description: "Web, mobile & AI products — engineered with Japanese care.",
+    title: "Ravi Y.T. — Developer, Graphic Designer & Video Producer · Tokyo",
+    description: "Code, design & video — crafted with Japanese care.",
     images: ["/profile/ravi-03.png"],
   },
 };

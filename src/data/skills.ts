@@ -34,6 +34,28 @@ export const skillGroups: SkillGroup[] = [
       { label: "cross", tools: ["React Native", "Flutter (Dart)", "Expo"] },
     ],
   },
+  {
+    key: "design",
+    sets: [
+      {
+        tools: [
+          "Figma", "Adobe Illustrator", "Adobe Photoshop", "Adobe InDesign", "Visual Identity", "Art Direction",
+          "Typography", "UI/UX Design", "Print & Digital", "Presentation Design",
+        ],
+      },
+    ],
+  },
+  {
+    key: "video",
+    sets: [
+      {
+        tools: [
+          "Adobe Premiere Pro", "After Effects", "DaVinci Resolve", "Adobe Audition", "Storyboarding", "Commercial Editing",
+          "Motion Graphics", "Colour Grading", "Sound Finishing", "Vertical Video", "AI Video Direction",
+        ],
+      },
+    ],
+  },
 ];
 
 export const skillCount = skillGroups.reduce((n, g) => n + g.sets.reduce((m, s) => m + s.tools.length, 0), 0);

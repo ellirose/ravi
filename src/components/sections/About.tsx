@@ -1,16 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import { BrainCircuit, Globe, MapPin, Server, Smartphone } from "lucide-react";
+import { BrainCircuit, Clapperboard, CodeXml, MapPin, PenTool } from "lucide-react";
 import { EnsoCanvas } from "../canvas/EnsoCanvas";
 import { Reveal, Tilt } from "../motion";
 import { useI18n } from "@/i18n/LanguageProvider";
 
 const expertiseIcons = [
-  { Icon: Globe, tone: "text-shu bg-shu-soft" },
-  { Icon: Smartphone, tone: "text-ai bg-ai-soft" },
-  { Icon: BrainCircuit, tone: "text-matcha bg-matcha-soft" },
-  { Icon: Server, tone: "text-kin bg-kin-soft" },
+  { Icon: CodeXml, tone: "text-shu bg-shu-soft" },
+  { Icon: PenTool, tone: "text-ai bg-ai-soft" },
+  { Icon: Clapperboard, tone: "text-matcha bg-matcha-soft" },
+  { Icon: BrainCircuit, tone: "text-kin bg-kin-soft" },
 ];
 
 /** Wooden roller for the kakejiku (hanging scroll) frame. */

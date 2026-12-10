@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowDown, ArrowRight, BrainCircuit, Globe, LayoutGrid, Smartphone } from "lucide-react";
+import { ArrowDown, ArrowRight, Clapperboard, CodeXml, LayoutGrid, PenTool } from "lucide-react";
 import { SakuraCanvas } from "../canvas/SakuraCanvas";
 import { LoopVideo, Timecode } from "../LoopVideo";
 import { Reveal, Tilt } from "../motion";
@@ -10,9 +10,9 @@ import { projects, projectSrc, projectStats } from "@/data/projects";
 import { skillCount } from "@/data/skills";
 
 const disciplineIcons = [
-  { Icon: Globe, tone: "bg-shu-soft text-shu" },
-  { Icon: Smartphone, tone: "bg-ai-soft text-ai" },
-  { Icon: BrainCircuit, tone: "bg-matcha-soft text-matcha" },
+  { Icon: CodeXml, tone: "bg-shu-soft text-shu" },
+  { Icon: PenTool, tone: "bg-ai-soft text-ai" },
+  { Icon: Clapperboard, tone: "bg-matcha-soft text-matcha" },
 ];
 
 /** Stylised Mt. Fuji + ridges — flat fills, no gradients. */
@@ -126,7 +126,7 @@ export function Hero() {
           </Reveal>
 
           {/* Vertical Japanese — design · film · development */}
-          <span aria-hidden className="tategaki absolute top-[6%] left-[2%] hidden font-jp text-xl font-bold text-sumi/70 lg:block">ウェブ・モバイル・人工知能</span>
+          <span aria-hidden className="tategaki absolute top-[6%] left-[2%] hidden font-jp text-xl font-bold text-sumi/70 lg:block">開発・デザイン・映像</span>
 
           {/* Marumado round window with sakura loop video */}
           <Reveal variant="scale" delay={250} className="absolute bottom-[1%] left-[4%] z-20 aspect-square w-[38%] lg:left-[0%] lg:w-[36%]">
